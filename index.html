@@ -8,92 +8,116 @@
 <meta property="og:title" content="Samson Hsu, full-stack engineer">
 <meta property="og:description" content="14 years of building systems for manufacturing, logistics, retail and government.">
 <meta property="og:url" content="https://gagahsu.github.io/">
+<meta property="og:image" content="https://gagahsu.github.io/img/hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://gagahsu.github.io/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232340e0'/%3E%3Crect x='7' y='17' width='8' height='8' fill='%23ffcf33'/%3E%3Crect x='17' y='17' width='8' height='8' fill='%23fff'/%3E%3Crect x='17' y='7' width='8' height='8' fill='%23fff'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='17' width='26' height='11' rx='2' fill='%232f55f0'/%3E%3Crect x='8' y='5' width='16' height='10' rx='2' fill='%23ff6b35'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500&display=swap">
 <link rel="stylesheet" href="site.css">
 </head>
 <body>
-<header class="top">
-  <a class="name" href="#top">Samson Hsu</a>
-  <nav>
-    <a href="#work" data-zh="工作成果">Work</a>
-    <a href="#projects" data-zh="個人專案">Projects</a>
-    <a href="#experience" data-zh="經歷">Experience</a>
-  </nav>
-  <button id="lang" type="button" lang="zh-Hant" aria-label="切換成中文">中文</button>
+<header class="hero" id="top">
+  <div class="bar">
+    <a class="name" href="#top">Samson Hsu</a>
+    <nav>
+      <a href="#work" data-zh="作品">Work</a>
+      <a href="#experience" data-zh="經歷">Experience</a>
+      <a href="#contact" data-zh="聯絡">Contact</a>
+    </nav>
+    <button id="lang" type="button" lang="zh-Hant" aria-label="切換成中文">中文</button>
+  </div>
+  <div class="intro">
+    <h1 data-zh="打造工廠、碼⁠頭和門⁠市每⁠天運作的系統">I build systems that factories, ports and shops run on</h1>
+    <p data-zh="我是許嘉宏（Samson），在台南的全端工程師，有 14 年經驗，從需求、資料庫、API 一路做到前端和上線。">I'm Samson Hsu, a full-stack engineer in Tainan, Taiwan. For 14 years I've taken systems from requirements to production.</p>
+    <div class="actions">
+      <a class="btn" href="samson-hsu-resume.pdf" data-zh="下載英文履歷">Download résumé</a>
+      <a class="btn plain" href="#work" data-zh="看作品">See my work</a>
+    </div>
+  </div>
+  <picture>
+    <source media="(max-width: 1000px)" srcset="img/hero-small.jpg" width="1100" height="760">
+    <img src="img/hero.jpg" width="2400" height="1300" alt="Miniature 3D scene of a shop, a factory line with transport robots, and a container port" fetchpriority="high">
+  </picture>
 </header>
 
-<main id="top">
-  <section class="grid" aria-label="Introduction">
-    <div class="tile hero">
-      <h1 data-zh="我做工廠、物流和門市每天在用的系統。">I build systems that factories, shippers and shops run on.</h1>
-      <p data-zh="我是許嘉宏（Samson），在台灣台南的全端工程師，有 14 年經驗。從訪談需求、設計資料庫和 API，做到前端、部署和維運。">I'm Samson Hsu, a full-stack engineer in Tainan, Taiwan, with 14 years of experience. I take a system from requirements to production: database and API design, front end, deployment and support.</p>
-      <div class="actions">
-        <a class="btn" href="samson-hsu-resume.pdf" data-zh="英文履歷 PDF">Résumé (PDF)</a>
-        <a class="btn line" href="mailto:jiahunghsu@gmail.com" data-zh="寫信給我">Email me</a>
-      </div>
-      <p class="small" data-zh="可遠端工作 · UTC+8">Open to remote work · UTC+8</p>
-    </div>
-
-    <div class="tile sim">
-      <h2 data-zh="搬運車的資料一次湧進來，資料庫為什麼沒倒？">Why a rush of factory data didn't take the database down</h2>
-      <svg id="scene" viewBox="0 0 640 250" role="img" aria-label="Vehicles send data into a Kafka buffer, which feeds a database at a steady rate"></svg>
-      <dl class="read">
-        <div><dt data-zh="搬運車送出">Vehicles send</dt><dd id="rIn"></dd></div>
-        <div><dt data-zh="Kafka 排隊中">Waiting in Kafka</dt><dd id="rQ"></dd></div>
-        <div><dt data-zh="資料庫負載">Database load</dt><dd id="rDb"></dd></div>
-      </dl>
-      <div class="actions">
-        <button class="btn" id="peak" type="button" data-zh="送出一波尖峰">Send a traffic peak</button>
-        <label class="switch"><input type="checkbox" id="buffer" checked><span data-zh="使用 Kafka 緩衝">Kafka buffer</span></label>
-      </div>
-      <p class="small" data-zh="簡化模擬，數字只是示意。原型是我在群創參與的製造執行系統（MES）。">A simplified simulation with made-up numbers, based on the manufacturing system I worked on at Innolux.</p>
-    </div>
-
-    <div class="tile num"><b>80%</b><span data-zh="長榮：以系統取代人工作業後，固定資產處理時間約減少的幅度">less processing time after I replaced manual fixed-asset work at Evergreen (approx.)</span></div>
-    <div class="tile num"><b>30%</b><span data-zh="長榮：自動監控後，異地放櫃減少的幅度">fewer off-site container releases at Evergreen, using automated monitoring</span></div>
-    <div class="tile num"><b data-zh="10 條產線">10 lines</b><span data-zh="群創：低程式碼製造系統所服務的產線">of production served by the low-code manufacturing system at Innolux</span></div>
-    <div class="tile num"><b data-zh="37 位學員">37 trainees</b><span data-zh="學過我教的 Java、Spring Boot、Angular；前三班約九成已就業">taught Java, Spring Boot and Angular. About 90% of the first three groups found jobs</span></div>
-  </section>
-
+<main>
   <section id="work">
-    <h2 data-zh="工作成果">Selected work</h2>
-    <div class="grid" id="workList"></div>
+    <h2 data-zh="精選作品">Selected work</h2>
+
+    <article class="case wide mes">
+      <picture>
+        <source media="(max-width: 760px)" srcset="img/mes-small.jpg" width="1100" height="1250">
+        <img src="img/mes.jpg" width="2400" height="1050" loading="lazy" alt="Transport robots hand boxes to a storage rack, which feeds a database one box at a time">
+      </picture>
+      <div>
+        <h3 data-zh="製造系統：流⁠量尖⁠峰也不塞車">A factory system that absorbs traffic peaks</h3>
+        <p data-zh="在群創，搬運車的資料常常一次湧入。我們用 Kafka 先接住，再平穩寫進資料庫。系統服務 10 條產線。">At Innolux, data from transport robots arrived in bursts. We caught it in Kafka and fed the database at a steady pace, across 10 production lines.</p>
+        <p class="tech">Vue 3, Node.js, MongoDB, Kafka, Redis</p>
+      </div>
+    </article>
+
+    <article class="case port">
+      <img src="img/port.jpg" width="1200" height="1300" loading="lazy" alt="Stacked shipping containers">
+      <div>
+        <h3 data-zh="異地放櫃減少 30%">30% fewer containers released off site</h3>
+        <p data-zh="在長榮，用系統自動監控異地放櫃。">Automated monitoring for Evergreen's container business.</p>
+        <p class="tech">Java, Oracle</p>
+      </div>
+    </article>
+
+    <article class="case cart">
+      <img src="img/cart.jpg" width="1200" height="1300" loading="lazy" alt="Shopping cart with a tablet on the handle">
+      <div>
+        <h3 data-zh="在全家門市上線的智慧購物車">A smart cart, live in a FamilyMart store</h3>
+        <p data-zh="串接支付、商品與結帳 API，並開發視訊客服。">Payment, product and checkout APIs, plus live video support.</p>
+        <p class="tech">Node.js, WebRTC</p>
+      </div>
+    </article>
+
+    <div class="trio" id="moreWork"></div>
   </section>
 
   <section id="projects">
-    <h2 data-zh="個人專案">Personal projects</h2>
-    <p data-zh="搭配 AI coding agent 開發。架構由我決定，產出由我檢查。">Built with AI coding agents. I decide the architecture and check the results.</p>
-    <ul class="rows" id="projectList"></ul>
+    <h2 data-zh="自己做的產品">Things I made on my own</h2>
+    <div class="shots">
+      <a class="shot sky" href="https://github.com/gagahsu/course-scheduler">
+        <img src="img/course-scheduler.jpg" width="1600" height="1032" loading="lazy" alt="Monthly calendar showing which teacher covers each class">
+        <h3>course-scheduler</h3>
+        <p data-zh="取代白板的排課系統，會處理請假和代課。（畫面為示範資料）">Class scheduling with leave and substitutes. It replaced a whiteboard. Shown with sample data.</p>
+      </a>
+      <a class="shot butter" href="https://github.com/gagahsu/kid-phonics">
+        <img src="img/kid-phonics.jpg" width="1600" height="1032" loading="lazy" alt="Children's phonics site with two cartoon cats">
+        <h3>kid-phonics</h3>
+        <p data-zh="給小朋友練注音的網站，ABC 和五十音準備中。">Children practise Zhuyin, the Taiwanese phonetic alphabet. English and Japanese are on the way.</p>
+      </a>
+    </div>
+    <ul class="list" id="projectList"></ul>
+    <p class="note" data-zh="個人專案搭配 AI coding agent 開發，架構由我決定，產出由我檢查。">I build personal projects with AI coding agents. I decide the architecture and check the results.</p>
   </section>
 
   <section id="experience">
     <h2 data-zh="經歷">Experience</h2>
-    <ol class="rows jobs" id="jobList"></ol>
+    <ol class="list jobs" id="jobList"></ol>
   </section>
 
-  <section class="grid" aria-label="Skills and education">
-    <div class="tile skills">
+  <section class="about">
+    <div>
       <h2 data-zh="技術">Skills</h2>
       <dl id="skillList"></dl>
     </div>
-    <div class="tile edu">
-      <h2 data-zh="學歷與語言">Education and languages</h2>
+    <div>
+      <h2 data-zh="學歷">Education</h2>
       <ul id="eduList"></ul>
     </div>
   </section>
-
-  <section class="tile contact" id="contact">
-    <h2 data-zh="有職缺或合作想聊，歡迎來信。">Have a role or project in mind? Write to me.</h2>
-    <div class="actions">
-      <a class="btn" href="mailto:jiahunghsu@gmail.com">jiahunghsu@gmail.com</a>
-      <a class="btn line" href="https://github.com/gagahsu">GitHub</a>
-      <a class="btn line" href="https://www.linkedin.com/in/jia-hung-hsu-48627188">LinkedIn</a>
-    </div>
-  </section>
 </main>
+
+<footer id="contact">
+  <h2 data-zh="有職缺或合作想聊？">Have a role or a project in mind?</h2>
+  <a class="mail" href="mailto:jiahunghsu@gmail.com">jiahunghsu@gmail.com</a>
+  <p><a href="https://github.com/gagahsu">GitHub</a><a href="https://www.linkedin.com/in/jia-hung-hsu-48627188">LinkedIn</a><span data-zh="台灣台南，可遠端工作（UTC+8）">Tainan, Taiwan. Open to remote work (UTC+8)</span></p>
+</footer>
 <script src="site.js"></script>
 </body>
 </html>
